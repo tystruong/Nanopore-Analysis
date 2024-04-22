@@ -1,0 +1,96 @@
+
+****************************************************************************
+***                       Sentaurus Workbench gsub                       ***
+***                        Version N-2017.09-SP1                         ***
+***                        (1.690, x86_64, Linux)                        ***
+***                                                                      ***
+***                Copyright (c) 1994-2017 Synopsys, Inc.                ***
+***                                                                      ***
+***  This software and the associated documentation are confidential     ***
+***  and proprietary to Synopsys, Inc.  Your use or disclosure of this   ***
+***  software is subject to the terms and conditions of a written        ***
+***  license agreement between you, or your company, and Synopsys, Inc.  ***
+****************************************************************************
+
+gsub is running on host 'linux-lab-058.ece.uw.edu' by user 'tysonlt'
+Binary '/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/linux64/bin/../lib/gsub0'
+Command line options '-verbose -swb_pid 15783 -q local:default -e all /home/tysonlt/hw7'
+Current directory '/homes/tysonlt'
+Some relevant environment variables:
+	STROOT=/homes/lab.apps/vlsiapps/sentaurus/current
+	STRELEASE=current
+	STROOT_LIB=/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/lib
+	STDB=/homes/tysonlt
+	DATEX=/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/lib/datexcodes.txt
+	DISPLAY=:9.0
+
+Starting swblm daemon...OK
+Loading global tool database '/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/lib/glib2/tooldb.tcl'
+Project '/home/tysonlt/hw7'
+23:22:31 Nov 28 2023 <hw7> submitted to the batch system
+Loading global queue configuration file '/homes/lab.apps/vlsiapps/sentaurus/current/queues/gqueues.dat'...ok
+Loading project tree '/home/tysonlt/hw7/gtree.dat'
+>>>>> Preprocessing the project to run in normal mode
+Loading jobs and dependence graph '"/home/tysonlt/hw7/gexec.cmd"'
+INITIALIZING PREPROCESSOR:
+Loading project tree '/home/tysonlt/hw7/gtree.dat'
+Loading project variables '/home/tysonlt/hw7/gvars.dat'
+--Get files to preprocess...
+--Create file handlers...
+--Read the toolflow...
+--Analyze tool-file dependencies...
+--Read all nodes to preprocess...
+--Group nodes into experiments...
+--Get all variables...
+--Get all parameters...
+PREPROCESSOR SUCCESSFULLY INITIALIZED.
+PREPROCESSING STEP 1:
+Reading file /home/tysonlt/hw7/sde_dvs.cmd
+Reading file /home/tysonlt/hw7/sdevice_des.cmd
+PREPROCESSING STEP 2:
+Preprocessing file /home/tysonlt/hw7/sde_dvs.cmd fornode 1
++++Node successfully preprocessed+++
+Preprocessing file /home/tysonlt/hw7/sdevice_des.cmd fornode 2
+'@tdr@' creates dependences with the node(s) '1'
++++Node successfully preprocessed+++
+The node '2' has dependencies to the node(s) '1'
+Writing 'gexec.cmd'
+saving variables
+Loading jobs and dependence graph '"/home/tysonlt/hw7/gexec.cmd"'
+>>>>>>>>>> job '1' status changed from 'done' to 'queued'
+>>>>>>>>>> job '2' status changed from 'failed' to 'queued'
+-----------------------------------------------------------------
+queue "local:default" - 1 2
+-----------------------------------------------------------------
+>>>>> cleaning the index file from previous simulations 
+                       /home/tysonlt/hw7/.gindex
+>>>>>>>>>> Initializing back-end schedulers...
+>>>>>>>> Loaded Schedulers are ... local
+local% initialize 'local' scheduler data
+>>>>> List of Active Schedulers : local
+<<<<<<<<<<
+>>>>>>>>>> job '1' status changed from 'queued' to 'ready'
+>>>>>>>>>> os_rm /home/tysonlt/hw7/n1_dvs.job
+local% submit job 1 for local execution
+>>>>>>>>>> job '1' status changed from 'ready' to 'pending'
+local% exec "/homes/lab.apps/vlsiapps/sentaurus/current/bin/gjob -verbose -nice 19  -job 1 -swb_pid 15783 -gsub_pid 16081 -gsub_host linux-lab-058.ece.uw.edu -gsub_port 44248 "/home/tysonlt/hw7""
+>>>>>>>>>> job '1' status changed from 'pending' to 'running'
+23:22:31 Nov 28 2023     job 1 <sde> started on host 'linux-lab-058.ece.uw.edu': "sde -e -l n1_dvs.cmd"
+>>>>>>>>>> job '1' status changed from 'running' to 'done'
+23:22:35 Nov 28 2023 +++ job 1 <sde> done: exit(0)
+>>>>>>>>>> job '2' status changed from 'queued' to 'ready'
+>>>>>>>>>> os_rm /home/tysonlt/hw7/n2_des.job
+local% submit job 2 for local execution
+>>>>>>>>>> job '2' status changed from 'ready' to 'pending'
+local% exec "/homes/lab.apps/vlsiapps/sentaurus/current/bin/gjob -verbose -nice 19  -job 2 -swb_pid 15783 -gsub_pid 16081 -gsub_host linux-lab-058.ece.uw.edu -gsub_port 44248 "/home/tysonlt/hw7""
+>>>>>>>>>> job '2' status changed from 'pending' to 'running'
+23:22:36 Nov 28 2023     job 2 <sdevice> started on host 'linux-lab-058.ece.uw.edu': "sdevice pp2_des.cmd"
+>>>>>>>>>> job '2' status changed from 'running' to 'failed'
+23:40:29 Nov 28 2023 --- job 2 <sdevice> exited abnormally: exit()
+
+SCHEDULING REPORT
++++ done     : 1
+--- failed   : 2
+
+23:40:31 Nov 28 2023 <hw7> failed
+>>>>>> Writing to status file 1080

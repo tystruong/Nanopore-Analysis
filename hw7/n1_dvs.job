@@ -1,0 +1,55 @@
+
+****************************************************************************
+***                       Sentaurus Workbench gjob                       ***
+***                        Version N-2017.09-SP1                         ***
+***                        (1.690, x86_64, Linux)                        ***
+***                                                                      ***
+***                Copyright (c) 1994-2017 Synopsys, Inc.                ***
+***                                                                      ***
+***  This software and the associated documentation are confidential     ***
+***  and proprietary to Synopsys, Inc.  Your use or disclosure of this   ***
+***  software is subject to the terms and conditions of a written        ***
+***  license agreement between you, or your company, and Synopsys, Inc.  ***
+****************************************************************************
+
+gjob is running on host 'linux-lab-058.ece.uw.edu' by user 'tysonlt'
+Binary '/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/linux64/bin/../lib/gjob0'
+Command line options '-verbose -nice 19 -job 1 -swb_pid 15783 -gsub_pid 16081 -gsub_host linux-lab-058.ece.uw.edu -gsub_port 44248 /home/tysonlt/hw7'
+Current directory '/home/tysonlt/hw7'
+Some relevant environment variables:
+	STROOT=/homes/lab.apps/vlsiapps/sentaurus/current
+	STRELEASE=current
+	STROOT_LIB=/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/lib
+	STDB=/homes/tysonlt
+	DATEX=/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/lib/datexcodes.txt
+	DISPLAY=:9.0
+
+Project '/home/tysonlt/hw7'
+Loading global tool database '/homes/lab.apps/vlsiapps/sentaurus/current/tcad/current/lib/glib2/tooldb.tcl'
+INITIALIZING PREPROCESSOR:
+Loading project tree '/home/tysonlt/hw7/gtree.dat'
+Loading jobs and dependence graph '"/home/tysonlt/hw7/gexec.cmd"'
+Loading project variables '/home/tysonlt/hw7/gvars.dat'
+--Get files to preprocess...
+--Create file handlers...
+--Read the toolflow...
+--Analyze tool-file dependencies...
+--Read all nodes to preprocess...
+--Group nodes into experiments...
+--Get all variables...
+--Get all parameters...
+PREPROCESSOR SUCCESSFULLY INITIALIZED.
+PREPROCESSING STEP 1:
+Reading file /home/tysonlt/hw7/sde_dvs.cmd
+PREPROCESSING STEP 2:
+Preprocessing file /home/tysonlt/hw7/sde_dvs.cmd fornode 1
++++Preprocessing results written to /home/tysonlt/hw7/pp1_dvs.cmd
+Start Simulation section
+23:22:32 Nov 28 2023     job 1 <sde> started on host 'linux-lab-058.ece.uw.edu': "sde -e -l n1_dvs.cmd"
+23:22:34 Nov 28 2023 +++ job 1 <sde> done: exit(0)
+End Simulation section
+Start Epilogue section
+23:22:34 Nov 28 2023 *** job 1 pre/post execution: eval " gjob::find_extracted_vars "/home/tysonlt/hw7" n1_dvs.out 1 "
+End Epilogue section
+Job succeeded
+gjob exits with status 0

@@ -1,0 +1,5 @@
+DATE: 11/29/23 - 11/29/23 cmlog.txt
+
+This localhost (server) information:
+	Name:    linux-lab-058.ece.uw.edu
+	Address: 10.159.224.58
