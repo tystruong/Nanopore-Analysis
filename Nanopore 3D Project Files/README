@@ -1,2 +1,2 @@
-Brief placeholder description of Nanopore 3D project using Sentaurus. Files have Sentaurus code (SDE, SDevice, and Parameter) for both 2D and 3D Nanopore models. 
-This folder includes the project's chosen parameters parts B (channel length) and E (channel width) assigned.
+Brief placeholder description of Nanopore 3D project using Sentaurus. This folder has the Sentaurus code (SDE, SDevice, and Parameter) for both 2D and 3D Nanopore models. 
+This folder also includes images of the ion concentration with two different V_d levels (0.0 and 0.15 V). The project's chosen parameters parts B (channel length) and E (channel width) are done in the Sentaurus files.
