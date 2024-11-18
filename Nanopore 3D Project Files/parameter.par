@@ -1,0 +1,295 @@
+Region="R.nanopore" {
+
+Epsilon
+{ *  Ratio of the permittivities of material and vacuum
+
+  * epsilon() = epsilon
+	epsilon	= 79.8	# [1]
+  * Permittivity value of water =79.8
+}
+
+
+Epsilon_Inf
+{ *  Ratio of the high frequency limit of permittivities of material and vacuum
+
+  * epsilon_inf() = epsilon_inf
+	epsilon_inf	= 4.6	# [1]
+}
+
+
+Epsilon_aniso
+{ *  Ratio of the permittivities of material and vacuum
+
+  * epsilon() = epsilon
+	epsilon	= 79.8	# [1]
+  * Permittivity value of water =79.8
+}
+
+
+Epsilon_Inf_aniso
+{ *  Ratio of the high frequency limit of permittivities of material and vacuum
+
+  * epsilon_inf() = epsilon_inf
+	epsilon_inf	= 4.6	# [1]
+}
+   
+Bandgap
+{ * Eg = Eg0 + dEg0 + alpha Tpar^2 / (beta + Tpar) - alpha T^2 / (beta + T)
+  * dEg0(<bgn_model_name>) is a band gap correction term.  It is used together with
+  * an appropriate BGN model, if this BGN model is chosen in Physics section
+  * Parameter 'Tpar' specifies the value of lattice 
+  * temperature, at which parameters below are defined
+  * Chi0 is electron affinity.
+	Chi0	= 4.05	# [eV]
+	Bgn2Chi	= 0.5	# [1]
+	Eg0	= 0	# [eV]
+	dEg0(Bennett)	= 0.0000e+00	# [eV]
+	dEg0(Slotboom)	= -4.7950e-03	# [eV]
+	dEg0(OldSlotboom)	= -1.5950e-02	# [eV]
+	dEg0(delAlamo)	= -1.4070e-02	# [eV]
+	alpha	= 0.0000e+00	# [eV K^-1]
+	beta	= 0.0000e+00	# [K]
+	alpha2	= 0.0000e+00	# [eV K^-1]
+	beta2	= 0.0000e+00	# [K]
+	EgMin	= 0.0000e+00	# [eV]
+	dEgMin	= 0.00	# [eV]
+	Tpar	= 0.0000e+00	# [K]
+
+  *Switching off temp dependency by putting alpha=beta=0
+  *Call the Bennett model in Physics section, all dependencies are switched off.
+  * Eg=Eg0, set Eg0 to 0
+  *
+}
+
+Bennett
+{ * deltaEg = dEg0 + Ebgn (ln(N/Nref))^2
+  * dEg0 is defined in BandGap section 
+	Ebgn	= 0.0000e-00	# [eV]
+	Nref	= 3.1620e+18	# [cm^(-3)]
+  *setting Ebgn=0 in order to remove any non-ideality
+}
+
+ConstantMobility:
+{ * mu_const = mumax (T/T0)^(-Exponent)
+	mumax	= 7.591e-04,   5.023e-04	# [cm^2/(Vs)]
+	Exponent	= 0.0 ,	0.0	# [1]
+	mutunnel	= 0.05 ,	0.05	# [cm^2/(Vs)]
+
+  * set mumax to respective mobilities of Na+ and Cl-
+  * calculate mobility of ions from their diffusivity using Einstein's relation, D/mu=kT/q => mu=D/0.0258
+  * set exponent to 0 to switch off temperature dependence
+  * D(Na+)=1.334-0.268*C^0.5  D(Cl-)=2.033-0.526*C^0.5 [unit D: 1e-9 m^2/s C: M]
+}
+
+ConstantMobility_aniso:
+{ * mu_const = mumax (T/T0)^(-Exponent)
+	mumax	= 1.4170e+03 ,	4.7050e+02	# [cm^2/(Vs)]
+	Exponent	= 0.0 ,	0.0	# [1]
+	mutunnel	= 0.05 ,	0.05	# [cm^2/(Vs)]
+
+  * set mumax to respective mobilities of Na+ and Cl-
+  * calculate mobility of ions from their diffusivity using Einstein's relation, D/mu=kT/q
+  * set exponent to 0 to switch off temperature dependence
+}
+
+*Always call the ConstantMobility in Physics section
+
+eDOSMass
+{
+  * For effective mass specification Formula1 (me approximation):
+  * or Formula2 (Nc300) can be used :
+	Formula	= 2	# [1]
+  * Formula1:
+  * me/m0 = [ (6 * mt)^2 *  ml ]^(1/3) + mm
+  * mt = a[Eg(0)/Eg(T)] 
+  * Nc(T) = 2(2pi*kB/h_Planck^2*me*T)^3/2 = 2.5094e19 ((me/m0)*(T/300))^3/2 
+	a	= 0.1905	# [1]
+	ml	= 0.9163	# [1]
+	mm	= 0.0000e+00	# [1]
+  * Formula2:
+  * me/m0 = (Nc300/2.5094e19)^2/3 
+  * Nc(T) = Nc300 * (T/300)^3/2 
+	Nc300	= 6.023e20	# [cm-3] # 1M
+
+  *Vary Nc300 according to electrolyte concentration
+  *Nc300=Nav*1.000e-3*[Cl-]
+  *Nav=6.023e23
+}
+
+hDOSMass
+{
+  * For effective mass specification Formula1 (mh approximation):
+  * or Formula2 (Nv300) can be used :
+	Formula	= 2	# [1]
+  * Formula1:
+  * mh =  m0*{[(a+bT+cT^2+dT^3+eT^4)/(1+fT+gT^2+hT^3+iT^4)]^(2/3) + mm}
+  * Nv(T) = 2(2pi*kB/h_Planck^2*mh*T)^3/2 = 2.5094e19 ((mh/m0)*(T/300))^3/2 
+	a	= 0.443587	# [1]
+	b	= 0.003609528	# [K^-1]
+	c	= 0.0001173515	# [K^-2]
+	d	= 1.263218e-06	# [K^-3]
+	e	= 3.025581e-09	# [K^-4]
+	f	= 0.004683382	# [K^-1]
+	g	= 0.0002286895	# [K^-2]
+	h	= 7.469271e-07	# [K^-3]
+	i	= 1.727481e-09	# [K^-4]
+	mm	= 0	# [1]
+  * Formula2:
+  * mh/m0 = (Nv300/2.5094e19)^2/3 
+  * Nv(T) = Nv300 * (T/300)^3/2 
+	Nv300	= 6.023e20	# [cm-3] # 1M
+
+  *Vary Nv300 according to electrolyte concentration
+  *Nv300=Nav*1.000e-3*[Na+]
+  *Nav=6.023e23
+}
+
+}
+
+Region="R.Reservoir" {
+
+Epsilon
+{ *  Ratio of the permittivities of material and vacuum
+
+  * epsilon() = epsilon
+	epsilon	= 79.8	# [1]
+  * Permittivity value of water =79.8
+}
+
+
+Epsilon_Inf
+{ *  Ratio of the high frequency limit of permittivities of material and vacuum
+
+  * epsilon_inf() = epsilon_inf
+	epsilon_inf	= 4.6	# [1]
+}
+
+
+Epsilon_aniso
+{ *  Ratio of the permittivities of material and vacuum
+
+  * epsilon() = epsilon
+	epsilon	= 79.8	# [1]
+  * Permittivity value of water =79.8
+}
+
+
+Epsilon_Inf_aniso
+{ *  Ratio of the high frequency limit of permittivities of material and vacuum
+
+  * epsilon_inf() = epsilon_inf
+	epsilon_inf	= 4.6	# [1]
+}
+   
+Bandgap
+{ * Eg = Eg0 + dEg0 + alpha Tpar^2 / (beta + Tpar) - alpha T^2 / (beta + T)
+  * dEg0(<bgn_model_name>) is a band gap correction term.  It is used together with
+  * an appropriate BGN model, if this BGN model is chosen in Physics section
+  * Parameter 'Tpar' specifies the value of lattice 
+  * temperature, at which parameters below are defined
+  * Chi0 is electron affinity.
+	Chi0	= 4.05	# [eV]
+	Bgn2Chi	= 0.5	# [1]
+	Eg0	= 0	# [eV]
+	dEg0(Bennett)	= 0.0000e+00	# [eV]
+	dEg0(Slotboom)	= -4.7950e-03	# [eV]
+	dEg0(OldSlotboom)	= -1.5950e-02	# [eV]
+	dEg0(delAlamo)	= -1.4070e-02	# [eV]
+	alpha	= 0.0000e+00	# [eV K^-1]
+	beta	= 0.0000e+00	# [K]
+	alpha2	= 0.0000e+00	# [eV K^-1]
+	beta2	= 0.0000e+00	# [K]
+	EgMin	= 0.0000e+00	# [eV]
+	dEgMin	= 0.00	# [eV]
+	Tpar	= 0.0000e+00	# [K]
+
+  *Switching off temp dependency by putting alpha=beta=0
+  *Call the Bennett model in Physics section, all dependencies are switched off.
+  * Eg=Eg0, set Eg0 to 0
+  *
+}
+
+Bennett
+{ * deltaEg = dEg0 + Ebgn (ln(N/Nref))^2
+  * dEg0 is defined in BandGap section 
+	Ebgn	= 0.0000e-00	# [eV]
+	Nref	= 3.1620e+18	# [cm^(-3)]
+  *setting Ebgn=0 in order to remove any non-ideality
+}
+
+ConstantMobility:
+{ * mu_const = mumax (T/T0)^(-Exponent)
+	mumax	= 7.591e-04,   5.023e-04	# [cm^2/(Vs)]
+	Exponent	= 0.0 ,	0.0	# [1]
+	mutunnel	= 0.05 ,	0.05	# [cm^2/(Vs)]
+
+  * set mumax to respective mobilities of Na+ and Cl-
+  * calculate mobility of ions from their diffusivity using Einstein's relation, D/mu=kT/q => mu=D/0.0258
+  * set exponent to 0 to switch off temperature dependence
+  * D(Na+)=1.334-0.268*C^0.5  D(Cl-)=2.033-0.526*C^0.5 [unit D: 1e-9 m^2/s C: M]
+}
+
+ConstantMobility_aniso:
+{ * mu_const = mumax (T/T0)^(-Exponent)
+	mumax	= 1.4170e+03 ,	4.7050e+02	# [cm^2/(Vs)]
+	Exponent	= 0.0 ,	0.0	# [1]
+	mutunnel	= 0.05 ,	0.05	# [cm^2/(Vs)]
+
+  * set mumax to respective mobilities of Na+ and Cl-
+  * calculate mobility of ions from their diffusivity using Einstein's relation, D/mu=kT/q
+  * set exponent to 0 to switch off temperature dependence
+}
+
+*Always call the ConstantMobility in Physics section
+
+eDOSMass
+{
+  * For effective mass specification Formula1 (me approximation):
+  * or Formula2 (Nc300) can be used :
+	Formula	= 2	# [1]
+  * Formula1:
+  * me/m0 = [ (6 * mt)^2 *  ml ]^(1/3) + mm
+  * mt = a[Eg(0)/Eg(T)] 
+  * Nc(T) = 2(2pi*kB/h_Planck^2*me*T)^3/2 = 2.5094e19 ((me/m0)*(T/300))^3/2 
+	a	= 0.1905	# [1]
+	ml	= 0.9163	# [1]
+	mm	= 0.0000e+00	# [1]
+  * Formula2:
+  * me/m0 = (Nc300/2.5094e19)^2/3 
+  * Nc(T) = Nc300 * (T/300)^3/2 
+	Nc300	= 6.023e20	# [cm-3] # 1M
+
+  *Vary Nc300 according to electrolyte concentration
+  *Nc300=Nav*1.000e-3*[Cl-]
+  *Nav=6.023e23
+}
+
+hDOSMass
+{
+  * For effective mass specification Formula1 (mh approximation):
+  * or Formula2 (Nv300) can be used :
+	Formula	= 2	# [1]
+  * Formula1:
+  * mh =  m0*{[(a+bT+cT^2+dT^3+eT^4)/(1+fT+gT^2+hT^3+iT^4)]^(2/3) + mm}
+  * Nv(T) = 2(2pi*kB/h_Planck^2*mh*T)^3/2 = 2.5094e19 ((mh/m0)*(T/300))^3/2 
+	a	= 0.443587	# [1]
+	b	= 0.003609528	# [K^-1]
+	c	= 0.0001173515	# [K^-2]
+	d	= 1.263218e-06	# [K^-3]
+	e	= 3.025581e-09	# [K^-4]
+	f	= 0.004683382	# [K^-1]
+	g	= 0.0002286895	# [K^-2]
+	h	= 7.469271e-07	# [K^-3]
+	i	= 1.727481e-09	# [K^-4]
+	mm	= 0	# [1]
+  * Formula2:
+  * mh/m0 = (Nv300/2.5094e19)^2/3 
+  * Nv(T) = Nv300 * (T/300)^3/2 
+	Nv300	= 6.023e20	# [cm-3] # 1M
+
+  *Vary Nv300 according to electrolyte concentration
+  *Nv300=Nav*1.000e-3*[Na+]
+  *Nav=6.023e23
+}
+   
+}
